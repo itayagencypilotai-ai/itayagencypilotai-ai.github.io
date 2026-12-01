@@ -140,14 +140,13 @@ h1 .co{color:#fdba74}
       <button class="alt" id="go" type="button"><span id="golabel">Or talk here in your browser</span></button>
       <p class="line">Free · 1 minute · fake details are fine</p>
 
-      <!-- 12-01 mic fix: shown within 1 s when the mic is blocked / in-app browser; never a dead end -->
+      <!-- 12-01 W: neutral hint in in-app browsers (Gmail, Facebook, Instagram, WhatsApp); never an error before a tap -->
+      <p class="line" id="appHint" hidden>Works best in Chrome or Safari</p>
+
+      <!-- 12-01 W: shown ONLY after a tap when the mic really fails or times out; the sample player stays in its own card -->
       <div class="fb" id="fb" role="status" hidden>
-        <p class="fb-t" id="fbT">Your browser blocked the microphone.</p>
-        <button class="call fb-play" id="fbPlay" type="button">&#9654; Play a sample call</button>
-        <p class="fb-cap" id="fbCap"></p>
-        <audio id="fbAudio" preload="none" controls hidden></audio>
+        <p class="fb-t" id="fbT">Couldn't use your mic. <a href="#sample" id="fbJump">Listen to the sample <span id="fbWhere">below</span> instead</a>.</p>
         <div class="fb-row"><a class="alt fb-b" id="fbOpen" href="#">Open in Chrome</a><button class="alt fb-b" id="fbCopy" type="button">Copy link</button></div>
-        <p class="line" id="fbHow">Or allow the mic: Settings &gt; Apps &gt; <span id="fbApp">your browser</span> &gt; Permissions &gt; Microphone.</p>
         <small id="fbCode"></small>
       </div>
 
@@ -377,10 +376,9 @@ h1 .co{color:#fdba74}
                 /Outlook/i.test(ua) ? 'Outlook' : inApp ? 'this app' : (isIOS ? 'Safari' : 'Chrome');
   var fbShown = false;
   function fallback(why, code) {
-    var smp = sampleFor(t);
-    $('fbT').textContent = why === 'inapp' ? 'This browser may block the microphone.' : 'Your browser blocked the microphone.';
-    $('fbCap').textContent = smp.cap;
-    $('fbApp').textContent = appName;
+    var smpBox = $('sample');
+    $('fbWhere').textContent = (smpBox && smpBox.compareDocumentPosition($('fb')) & Node.DOCUMENT_POSITION_FOLLOWING) ? 'above' : 'below';
+    $('appHint').hidden = true;
     var O = $('fbOpen');
     if (isIOS) { O.textContent = 'Open in Safari'; O.href = 'x-safari-' + location.href; }
     else if (isAndroid) {
@@ -388,19 +386,16 @@ h1 .co{color:#fdba74}
       O.href = 'intent://' + location.host + location.pathname + location.search +
                '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end';
     } else { O.style.display = 'none'; }
-    if (!isAndroid && !isIOS) $('fbHow').textContent = 'Or allow the mic: click the lock icon next to the address, then Microphone > Allow, and reload.';
-    if (isIOS) $('fbHow').textContent = 'Or allow the mic: Settings > Safari > Microphone > Allow.';
     $('fbCode').textContent = code || '';
     $('fb').hidden = false; fbShown = true;
     show('idle');
     ev('fallback', {why: why, code: code || ''});
   }
-  $('fbPlay').addEventListener('click', function () {
-    var a = $('fbAudio'), smp = sampleFor(t);
-    if (!a.getAttribute('src')) a.src = smp.src;
-    a.hidden = false; this.style.display = 'none';
-    var pr = a.play(); if (pr && pr.catch) pr.catch(function () {});
-    ev('sample_play', {});
+  $('fbJump').addEventListener('click', function (e) {
+    e.preventDefault();
+    var box = $('sample'); if (!box) return;
+    box.hidden = false; box.style.display = '';
+    box.scrollIntoView({behavior: 'smooth', block: 'center'});
   });
   $('fbCopy').addEventListener('click', function () {
     var b = this, u = location.href;
@@ -441,15 +436,10 @@ h1 .co{color:#fdba74}
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flush(); });
   window.addEventListener('pagehide', flush);
   // in-app browsers (Gmail, Facebook, Instagram, WhatsApp, LINE, Google app, Android WebView) and a denied mic: show it up front
+  // 12-01 W: never an error on load. In-app browsers get a small neutral hint under the button; the "couldn't use your mic"
+  // box appears ONLY after the visitor taps and the mic really fails or times out (start() -> fail('mic') -> fallback()).
   var inAppTok = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|WhatsApp|Line\/|GSA\/|Gmail/i.test(ua) || (isAndroid && /; wv\)/.test(ua));
-  if (inAppTok) setTimeout(function () { if (!busy && !convo) fallback('inapp', 'in-app: ' + appName); }, 300);
-  if (navigator.permissions && navigator.permissions.query) {
-    try {
-      navigator.permissions.query({name: 'microphone'}).then(function (p) {
-        if (p && p.state === 'denied') fallback('blocked', 'mic permission denied' + (isSamsung ? ' (Samsung)' : ''));
-      }, function () {});
-    } catch (e) {}
-  }
+  if (inAppTok) $('appHint').hidden = false;
 
   // ---------- SDK ----------
   var sdk = null;
