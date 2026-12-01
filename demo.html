@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your phone receptionist | Avalon FreeFlow</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f2747">
+<link rel="icon" href="/favicon.png">
+<link rel="preload" href="/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Lexend + Source Sans 3 (SIL Open Font License), self-hosted, latin subset, variable weight */
+@font-face{font-family:'Lexend';font-style:normal;font-weight:500 700;font-display:swap;src:url(/fonts/lexend-latin.woff2) format('woff2')}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/source-sans-3-latin.woff2) format('woff2')}
+/* 2026-11-25 one-screen layout: headline, ONE call button, one line, the greeting. Everything else below the fold. */
+:root{--head:'Lexend',system-ui,sans-serif;--body:'Source Sans 3',system-ui,sans-serif;
+  --bg:#eef2f7;--surface:#fff;--ink:#0d1b2e;--muted:#46546a;--muted2:#6b778a;--line:#d5dce7;--line2:#c3ccda;
+  --navy:#0f2747;--cta:#c2410c;--ctaHover:#a83a0c;--live:#16a34a;--red:#c0362c;
+  --bubRec:#e8eef8;--bubYou:#f0f2f6;--warnBg:#fff6eb;--warnLine:#f3d6ad;--ring:#c2410c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;color:var(--ink);line-height:1.5;font-family:var(--body);-webkit-font-smoothing:antialiased;
+  background:linear-gradient(var(--navy) 0 250px,var(--bg) 250px)}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px;border-radius:6px}
+button,a{-webkit-tap-highlight-color:transparent}
+.top{display:flex;align-items:center;justify-content:space-between;max-width:480px;margin:0 auto;padding:12px 20px 0;font-size:13.5px;color:#fff}
+.brand{display:flex;align-items:center;gap:7px}
+.brand b{font-family:var(--head);font-weight:700;letter-spacing:-.01em}
+.mark{width:18px;height:18px;color:#f97316}
+.tag{font-size:12.5px;color:#b9c6da;display:flex;align-items:center;gap:6px}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--live)}
+.wrap{max-width:480px;margin:0 auto;padding:0 16px 40px}
+.hero{color:#fff;padding:20px 4px 18px}
+h1{font-family:var(--head);font-size:clamp(27px,7.6vw,33px);line-height:1.13;font-weight:600;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1 .co{color:#fdba74}
+.card{background:var(--surface);border-radius:18px;padding:18px;box-shadow:0 10px 30px -12px rgba(15,39,71,.35),0 2px 6px rgba(15,39,71,.08)}
+.call{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:68px;padding:14px 20px;border:0;border-radius:14px;
+  background:var(--cta);color:#fff;font:inherit;font-family:var(--head);font-size:21px;font-weight:700;cursor:pointer;touch-action:manipulation;
+  text-decoration:none;box-shadow:0 6px 14px -6px rgba(194,65,12,.55);transition:transform .15s,background-color .15s}
+.call:hover{background:var(--ctaHover)}
+.call:active{transform:scale(.985)}
+.call:disabled{opacity:.65;cursor:default;transform:none}
+.call svg{flex:none;width:24px;height:24px}
+.line{margin:10px 0 0;text-align:center;font-size:14.5px;color:var(--muted)}
+.prev{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.prev-h{font-family:var(--head);font-size:15px;font-weight:700;margin:0 0 9px;color:var(--muted)}
+.msg{display:flex;gap:9px;align-items:flex-start;margin:0 0 9px}
+.msg:last-child{margin:0}
+.who{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;
+  background:var(--navy);color:#fff;font-family:var(--head)}
+.msg.you .who{background:#e3e8f0;color:var(--ink);font-size:10px}
+.bub{display:block;background:var(--bubRec);border-radius:4px 15px 15px 15px;padding:8px 12px;font-size:15.5px;line-height:1.4}
+.msg.you .bub{background:var(--bubYou)}
+/* after a failed tap */
+.fail{display:none;margin-top:12px;background:var(--warnBg);border:1px solid var(--warnLine);border-radius:12px;padding:14px;text-align:center}
+.fail.on{display:block}
+.fail p{margin:0 0 10px;font-size:16.5px;font-weight:700;font-family:var(--head)}
+.fail .b{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:0;border-radius:12px;background:var(--ink);color:#fff;
+  font:inherit;font-size:17px;font-weight:700;cursor:pointer;text-decoration:none}
+.fail small{display:block;margin-top:8px;font-size:11.5px;color:var(--muted2)}
+/* live call */
+.live{display:none}.live.on{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.who2{font-size:13px;color:var(--muted)}
+.name{font-family:var(--head);font-size:22px;font-weight:700;margin:2px 0 0;line-height:1.2}
+.timer{font-variant-numeric:tabular-nums;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.timer i{width:8px;height:8px;border-radius:50%;background:var(--muted2);display:block}
+.timer.on i{background:var(--live)}
+.state{display:flex;align-items:center;gap:12px;margin:16px 0 0;padding:13px 15px;border-radius:12px;background:var(--bubYou)}
+.bars{display:flex;align-items:center;gap:3px;height:22px;flex:none}
+.bars span{width:4px;height:4px;border-radius:2px;background:var(--muted2);transition:height .09s linear}
+.state.talk .bars span{background:var(--live)}
+.state.listen .bars span{background:var(--ink)}
+.stxt{font-size:16px;font-weight:700}
+.try{margin:12px 0 0;padding:14px;border:1.5px dashed var(--line2);border-radius:12px}
+.try small{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.try span{font-family:var(--head);font-size:20px;line-height:1.3;font-weight:700}
+.hint2{margin:10px 0 0;font-size:14px;color:var(--muted)}
+.end{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:16px;min-height:54px;border:0;border-radius:999px;
+  background:var(--red);color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer;touch-action:manipulation}
+.end svg{width:20px;height:20px;transform:rotate(135deg)}
+.done{display:none}.done.on{display:block}
+.done h2{font-family:var(--head);font-size:22px;margin:0 0 6px}
+.done p{margin:0 0 12px;color:var(--muted);font-size:15.5px}
+.done p b{color:var(--ink)}
+.again{width:100%;min-height:52px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:12px;font:inherit;font-size:16.5px;font-weight:700;cursor:pointer}
+/* below the fold */
+.more{margin-top:22px}
+.fb{background:var(--warnBg);border:1px solid var(--warnLine);border-radius:16px;padding:16px 18px;margin:14px 0 6px;text-align:center}
+.fb[hidden]{display:none}
+.fb-t{font-family:var(--head);font-weight:700;font-size:17px;margin:0 0 12px}
+.fb-play{width:100%;font-size:18px}
+.fb-cap{font-size:13.5px;color:var(--muted);margin:8px 0 6px}
+.fb audio{width:100%;margin:6px 0 4px}
+.fb-row{display:flex;gap:8px;margin:10px 0 6px}
+.fb .fb-b{flex:1;margin:0;text-align:center;text-decoration:none;min-height:46px}
+.fb small{color:var(--muted2);font-size:11px}
+.sample{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:18px}
+.sample[hidden]{display:none}
+.sample-h{font-family:var(--head);font-size:16px;font-weight:700;margin:0 0 4px}
+.sample-p{margin:0 0 12px;font-size:14.5px;color:var(--muted)}
+.sample audio{width:100%;display:block}
+.how{margin:0;font-size:15px;color:var(--muted)}
+.how b{color:var(--ink)}
+.foot{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted)}
+.foot a{color:var(--ink);font-weight:700;text-underline-offset:3px}
+/* call me now */
+.cm{margin:0}
+.cm-l{display:block;font-size:14px;font-weight:700;margin:0 0 6px;color:var(--ink)}
+.ph{display:block;width:100%;min-height:54px;margin:0 0 10px;padding:12px 14px;border:1.5px solid var(--line2);border-radius:12px;background:#fff;
+  color:var(--ink);font:inherit;font-size:20px;font-weight:600;letter-spacing:.02em}
+.ph:focus{outline:3px solid var(--ring);outline-offset:1px;border-color:var(--ring)}
+.cm-msg{display:none;margin:10px 0 0;padding:11px 13px;border-radius:12px;font-size:15.5px;font-weight:700;text-align:center}
+.cm-msg.ok{display:block;background:#e8f7ee;color:#14532d}
+.cm-msg.err{display:block;background:var(--warnBg);border:1px solid var(--warnLine);color:var(--ink)}
+.alt{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin:16px 0 0;border:1.5px solid var(--ink);border-radius:12px;
+  background:transparent;color:var(--ink);font:inherit;font-size:16.5px;font-weight:700;cursor:pointer;touch-action:manipulation}
+.alt:disabled{opacity:.6}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top"><span class="brand"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7.5 12.5l3 3 6-7" fill="none" stroke="#0f2747" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Avalon FreeFlow</b></span><span class="tag">Live demo</span></header>
+<main class="wrap">
+  <section class="hero" id="idleTop">
+    <h1 id="h1"><span id="verb">Call</span> it. It answers as <span class="co" id="biz">your business</span>.</h1>
+  </section>
+
+  <section class="card" id="panel">
+    <div id="idle">
+      <!-- 2026-11-25: "Call me now" is the main option: the receptionist rings their phone (n8n -> ElevenLabs outbound call) -->
+      <form class="cm" id="cm" novalidate>
+        <label class="cm-l" for="ph" id="phL">Your mobile number</label>
+        <input class="ph" id="ph" type="tel" inputmode="tel" autocomplete="tel" value="+1 " maxlength="20">
+        <button class="call" id="cmGo" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg><span id="cmLabel">Call me now</span></button>
+        <p class="line" id="cmNote">You'll get a call in a few seconds from a US number.</p>
+        <p class="cm-msg" id="cmMsg" role="status"></p>
+      </form>
+      <button class="alt" id="go" type="button"><span id="golabel">Or talk here in your browser</span></button>
+      <p class="line">Free · 1 minute · fake details are fine</p>
+
+      <!-- 12-01 mic fix: shown within 1 s when the mic is blocked / in-app browser; never a dead end -->
+      <div class="fb" id="fb" role="status" hidden>
+        <p class="fb-t" id="fbT">Your browser blocked the microphone.</p>
+        <button class="call fb-play" id="fbPlay" type="button">&#9654; Play a sample call</button>
+        <p class="fb-cap" id="fbCap"></p>
+        <audio id="fbAudio" preload="none" controls hidden></audio>
+        <div class="fb-row"><a class="alt fb-b" id="fbOpen" href="#">Open in Chrome</a><button class="alt fb-b" id="fbCopy" type="button">Copy link</button></div>
+        <p class="line" id="fbHow">Or allow the mic: Settings &gt; Apps &gt; <span id="fbApp">your browser</span> &gt; Permissions &gt; Microphone.</p>
+        <small id="fbCode"></small>
+      </div>
+
+      <div class="fail" id="fail" role="status">
+        <p id="failT">Tap Allow when your phone asks</p>
+        <a class="b" id="failB" href="#">Retry</a>
+        <small id="failCode"></small>
+      </div>
+
+      <div class="prev" id="prev">
+        <h2 class="prev-h">What you'll hear</h2>
+        <div class="msg"><span class="who" id="recA" aria-hidden="true">R</span><span class="bub" id="greet">Thanks for calling, how can I help?</span></div>
+        <div class="msg you"><span class="who" aria-hidden="true">You</span><span class="bub" id="yousay">…</span></div>
+      </div>
+    </div>
+
+    <div class="live" id="live" aria-live="polite">
+      <div class="row">
+        <div><div class="who2" id="callingLbl">Calling</div><div class="name" id="liveName">your business</div></div>
+        <div class="timer" id="timer"><i></i><span id="clock">0:00</span></div>
+      </div>
+      <div class="state" id="state"><div class="bars" id="bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="stxt" id="status">Connecting…</div></div>
+      <div class="try"><small>Try saying</small><span id="tryText"></span></div>
+      <p class="hint2" id="hint3">Then give a name, number and address. Made up is fine.</p>
+      <button class="end" id="end" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>End call</button>
+    </div>
+
+    <div class="done" id="done">
+      <h2 id="doneTitle">Call ended</h2>
+      <p id="doneText">That's what your customers would hear when you can't get to the phone.</p>
+      <p>Want it on your line? Just reply <b>"yes"</b> to my email.</p>
+      <button class="again" id="again" type="button">Call again</button>
+    </div>
+  </section>
+
+  <div class="more" id="more">
+    <section class="sample" id="sample" hidden>
+      <h2 class="sample-h">Listen to a sample call</h2>
+      <p class="sample-p" id="sampleP">A real test call with the receptionist. No microphone needed.</p>
+      <audio id="sampleAudio" controls preload="none"></audio>
+    </section>
+    <p class="how" id="how">On your line it only picks up when <b>you can't</b>: <span id="busy">on a job, after hours</span>. You get who called, where, and what's wrong.</p>
+    <footer class="foot">
+      <span id="reply">Questions? Just reply to my email.</span>
+      <span id="phone"><br>No microphone? Call the demo line: <a href="tel:+17373535823">(737) 353-5823</a></span>
+    </footer>
+  </div>
+</main>
+
+<script>
+  // ?t = hvac | resto | plumb | septic | roof | elec | pest | lock | trades | uk-resto | uk-plumb | uk-roof | uk-elec | uk-pest | uk-lock | uk-damp | uk-drain | uk-trades   ?c = company name
+  var MODES = {
+    'hvac': {agent: 'agent_4601m71y05xzebyb89mnejtqvmag', phone: true, def: 'Smith Heating and Cooling', say: 'My furnace stopped working', busy: 'on a roof, in an attic, after hours'},
+    'resto': {agent: 'agent_9801m71y08vne3btzexe8q6y0211', phone: false, def: 'Smith Restoration', say: 'My basement is flooding', busy: 'on a job site, in a crawl space, after hours'},
+    'plumb': {agent: 'agent_9901m7k3ay2cen4ahrqjaftc70vm', phone: false, def: 'Smith Plumbing', say: 'My water heater is leaking', busy: 'on a job, under a sink, after hours'},
+    'septic': {agent: 'agent_4801m774xfppfhptg7v7mpnrc6w0', phone: false, def: 'Smith Septic', say: 'My septic tank is backing up', busy: 'on a pump-out, out in a field, after hours'},
+    'uk-resto': {agent: 'agent_8601m7fsv1bqe1rtwr52nxp23z5t', greet: true, phone: false, def: 'Smith Plumbing & Heating', say: "Water's coming through my ceiling", busy: 'on a job, stripping out a flat, after hours'},
+    'uk-plumb': {agent: 'agent_5601m7fsvnt6fk0vgctrzy8jc172', greet: true, phone: false, def: 'Smith Plumbing & Heating', say: "My boiler's stopped working", busy: 'on a job, under a boiler, after hours'},
+    // 12-01: one shared agent per trade (hot/trade_agents.py); no send_call_details, 3-minute cap, Spanish on US
+    'uk-roof': {agent: 'agent_4001m8rnz6eceqr9kw5cre3036hm', phone: false, def: 'Smith Roofing', say: "I've got a leak coming through the ceiling", busy: 'up on a roof, on a job, after hours'},
+    'uk-elec': {agent: 'agent_8301m8rnz9h0e7taxzfr33r6g0g2', phone: false, def: 'Smith Electrical', say: 'Half my sockets have stopped working', busy: 'on a job, in a loft, after hours'},
+    'uk-pest': {agent: 'agent_8801m8rnzc70eajvtk9hakrwfx6b', phone: false, def: 'Smith Pest Control', say: "I think I've got mice in the loft", busy: 'on a job, in a loft, after hours'},
+    'uk-lock': {agent: 'agent_1801m8rnzes8eee9ehvh11mzmva6', phone: false, def: 'Smith Locksmiths', say: "I'm locked out of my house", busy: 'on a job, at a lockout, after hours'},
+    'uk-damp': {agent: 'agent_0401m8rnzk6xfjxtcvg6gva9j6vd', phone: false, def: 'Smith Damp Proofing', say: "There's black mould on my bedroom wall", busy: 'on a survey, on a job, after hours'},
+    'uk-drain': {agent: 'agent_2201m8rnznycfyrbfcyyabd8sevq', phone: false, def: 'Smith Drainage', say: "My drain's blocked and overflowing", busy: 'down a manhole, on a job, after hours'},
+    'uk-trades': {agent: 'agent_0801m8rnzrfafee9mnw0w63h674s', phone: false, def: 'Smith & Sons', say: 'I need someone to come and look at a job', busy: 'on a job, driving, after hours'},
+    'roof': {agent: 'agent_5101m8rnztxxf8rt3xjpg1ww6ymh', phone: false, def: 'Smith Roofing', say: "I've got a leak after the storm", busy: 'up on a roof, on a job site, after hours'},
+    'elec': {agent: 'agent_1901m8rnzxghfd98gj98s28hnw2h', phone: false, def: 'Smith Electric', say: 'My breaker keeps tripping', busy: 'on a job, in an attic, after hours'},
+    'pest': {agent: 'agent_1301m8rp00a7ets8vdxds1q1bstv', phone: false, def: 'Smith Pest Control', say: "I've got roaches in the kitchen", busy: 'on a job, in a crawl space, after hours'},
+    'lock': {agent: 'agent_4101m8rp02vwf88vscm3vf9y6d0v', phone: false, def: 'Smith Locksmith', say: 'I locked my keys in the house', busy: 'on a lockout, on a job, after hours'},
+    'trades': {agent: 'agent_8601m8rp05sfe1fajhzd78t159k1', phone: false, def: 'Smith Home Services', say: 'I need someone to come take a look at a job', busy: 'on a job, driving, after hours'}
+  };
+  var q = new URLSearchParams(location.search);
+  // 11-30: embed mode for the landing page (no cold-email brand); ?brand= sets the header name
+  if (q.get('embed')) { var tp = document.querySelector('header.top'); if (tp) tp.style.display = 'none'; }
+  var brandQ = (q.get('brand') || '').replace(/[<>]/g, '').trim().slice(0, 40);
+  if (brandQ) { var bb = document.querySelector('header.top .brand b'); if (bb) bb.textContent = brandQ; }
+  var name = (q.get('c') || '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  var t = (q.get('t') || (location.pathname.indexOf('/uk/') === 0 ? 'uk-plumb' : 'hvac')).toLowerCase();
+  if (t === 'water' || t === 'restoration') t = 'resto';
+  if (t === 'plumbing' || t === 'plumber' || t === 'plumbers') t = 'plumb';
+  if (t === 'uk' || t === 'uk-flood' || t === 'uk-water') t = 'uk-resto';
+  if (t === 'uk-plumbing' || t === 'uk-heating') t = 'uk-plumb';
+  if (t === 'septic-tank' || t === 'septic-service' || t === 'pumping') t = 'septic';
+  if (location.pathname.indexOf('/uk/') === 0 && t.indexOf('uk-') !== 0 && MODES['uk-' + t]) t = 'uk-' + t;
+  if (t === 'electrician' || t === 'electrical') t = location.pathname.indexOf('/uk/') === 0 ? 'uk-elec' : 'elec';
+  if (!MODES[t]) t = location.pathname.indexOf('/uk/') === 0 ? 'uk-trades' : 'trades';   // 12-01: unknown trade -> neutral demo, never plumbing
+  var m = MODES[t];
+  // 11-30: per-lead demo agent (?a=agent_...), built from the lead's own website; the trade agent stays the fallback
+  var own = (q.get('a') || '').trim();
+  if (/^agent_[a-z0-9]{20,40}$/.test(own)) { m = Object.assign({}, m, {agent: own}); }
+  var uk = t.indexOf('uk-') === 0;
+  if (!name) name = m.def || (uk ? 'Smith Plumbing & Heating' : 'Smith Plumbing');   // user 11-25: never send "the company"
+  var $ = function (id) { return document.getElementById(id); };
+
+  // same words as each agent's first message in ElevenLabs (US = Emma, UK = Grace)
+  var HELLO = {
+    'hvac': 'Hi, thanks for calling {b}, this is Emma. How can I help?',
+    'resto': 'Hi, thanks for calling {b}, this is Emma. How can I help?',
+    'plumb': 'Hi, thanks for calling {b}, this is Emma. How can I help?',
+    'septic': 'Hi, thanks for calling {b}, this is Emma. How can I help?',
+    'uk-resto': "Hello, you've reached {b}, this is Grace. How can I help today?",
+    'uk-plumb': "Hello, you've reached {b}, this is Grace. How can I help today?",
+    'uk-roof': "Hello, you've reached {b}, this is Grace. How can I help today?",
+    'uk-elec': "Hello, you've reached {b}, this is Grace. How can I help today?",
+    'uk-pest': "Hello, you've reached {b}, this is Grace. How can I help today?",
+    'uk-lock': "Hello, you've reached {b}, this is Grace. How can I help today?",
+    'uk-damp': "Hello, you've reached {b}, this is Grace. How can I help today?",
+    'uk-drain': "Hello, you've reached {b}, this is Grace. How can I help today?",
+    'uk-trades': "Hello, you've reached {b}, this is Grace. How can I help today?",
+    'roof': 'Hi, thanks for calling {b}, this is Emma. How can I help?',
+    'elec': 'Hi, thanks for calling {b}, this is Emma. How can I help?',
+    'pest': 'Hi, thanks for calling {b}, this is Emma. How can I help?',
+    'lock': 'Hi, thanks for calling {b}, this is Emma. How can I help?',
+    'trades': 'Hi, thanks for calling {b}, this is Emma. How can I help?'
+  };
+  var shown = name || (uk ? 'your company' : 'your business');
+  $('biz').textContent = shown;
+  $('liveName').textContent = name || 'Demo receptionist';
+  $('recA').textContent = (name.match(/[A-Za-z0-9]/) || [uk ? 'G' : 'E'])[0].toUpperCase();
+  if (name) document.title = name + ' | your phone receptionist';
+  $('greet').textContent = '“' + HELLO[t].replace('{b}', name) + '”';
+  $('yousay').textContent = '“' + m.say + '.”';
+  $('tryText').textContent = '“' + m.say + '”';
+  if (uk) {                                    // UK wording: ring, mobile, postcode
+    $('verb').textContent = 'Ring';
+    $('cmLabel').textContent = 'Ring me now';
+    $('ph').value = '+44 ';
+    $('callingLbl').textContent = 'Ringing';
+    $('again').textContent = 'Ring again';
+    $('hint3').textContent = 'Then give a name, mobile number and postcode. Made up is fine.';
+    $('how').innerHTML = 'On your line it only picks up when <b>you can’t</b>: <span id="busy">' + m.busy + '</span>. You get who rang, where, and what’s wrong.';
+    document.documentElement.setAttribute('lang', 'en-GB');
+  }
+  $('busy').textContent = m.busy;
+  if (!m.phone && $('phone')) $('phone').style.display = 'none';
+
+  var dyn = m.greet
+    ? (name ? {business_name: name, greeting: 'Thanks for calling ' + name + ', how can I help?'}
+            : {business_name: uk ? 'Smith Plumbing & Heating' : 'Smith Plumbing', greeting: 'Thanks for calling, how can I help?'})   // never "the company" (user 11-25)
+    : {business_name: name};
+
+  // ---------- environment (only used AFTER a failed tap; nothing is checked or shown on load) ----------
+  var ua = navigator.userAgent || '';
+  var brands = ((navigator.userAgentData && navigator.userAgentData.brands) || []).map(function (b) { return b.brand; }).join(' ');
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var appTok = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|LinkedInApp|Line\/|MicroMessenger|GSA\/|Snapchat|Twitter|TikTok|musical_ly|Bytedance|Pinterest|Outlook|Gmail|GoogleApp|KAKAOTALK|WhatsApp|Telegram|Claude\//i;
+  var inApp = (isAndroid && (/; wv\)/.test(ua) || /Android WebView/i.test(brands) || /Version\/[\d.]+ Chrome\/\d/.test(ua))) ||
+              (isIOS && !/Safari\//.test(ua)) || appTok.test(ua);
+  var iosMajor = +((/OS (\d+)_/.exec(ua) || [])[1] || 0);
+
+  // ---------- UI ----------
+  function show(which) {               // idle | live | done
+    $('idle').style.display = which === 'idle' ? '' : 'none';
+    $('live').className = 'live' + (which === 'live' ? ' on' : '');
+    $('done').className = 'done' + (which === 'done' ? ' on' : '');
+    $('idleTop').style.display = which === 'live' ? 'none' : '';
+    $('more').style.display = which === 'live' ? 'none' : '';
+    if (which === 'live') { try { $('sampleAudio').pause(); } catch (e) {} window.scrollTo(0, 0); }
+  }
+  var mode = 'connecting';
+  function setLive(state) {
+    mode = state;
+    var s = $('state');
+    if (state === 'connecting') { s.className = 'state'; $('status').textContent = 'Connecting…'; }
+    if (state === 'listening') { s.className = 'state listen'; $('status').textContent = 'Your turn, go ahead'; startClock(); }
+    if (state === 'speaking') { s.className = 'state talk'; $('status').textContent = 'Receptionist is talking'; startClock(); }
+  }
+  var t0 = 0, clk = 0;
+  function startClock() {
+    if (t0) return;
+    t0 = Date.now(); $('timer').className = 'timer on';
+    clk = setInterval(function () {
+      var s = Math.floor((Date.now() - t0) / 1000);
+      $('clock').textContent = Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+    }, 500);
+  }
+  function stopClock() {
+    clearInterval(clk);
+    var s = t0 ? Math.floor((Date.now() - t0) / 1000) : 0;
+    t0 = 0; $('timer').className = 'timer'; $('clock').textContent = '0:00';
+    return s;
+  }
+
+  // after a failed tap: inside an app -> ONE "Open in Chrome" (Safari on iPhone) button; anywhere else -> "Tap Allow" + Retry
+  function fail(kind, code) {
+    if (kind === 'mic') { hideFail(); return fallback('blocked', code); }
+    var T = $('failT'), B = $('failB');
+    B.onclick = null; B.removeAttribute('target');
+    if (kind === 'mic' && inApp && (isAndroid || isIOS)) {
+      T.textContent = isIOS ? 'Open this page in Safari to talk to it' : 'Open this page in Chrome to talk to it';
+      B.textContent = isIOS ? 'Open in Safari' : 'Open in Chrome';
+      B.href = isIOS ? 'x-safari-' + location.href
+        : 'intent://' + location.host + location.pathname + location.search +
+          '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end';
+    } else {
+      T.textContent = kind === 'net' ? "That didn't connect. Try once more." : 'Tap Allow when your phone asks';
+      B.textContent = 'Retry'; B.href = '#';
+      B.onclick = function (e) { e.preventDefault(); start(); };
+    }
+    $('failCode').textContent = code || '';
+    $('fail').className = 'fail on';
+    show('idle');
+  }
+  function hideFail() { $('fail').className = 'fail'; }
+
+  // ---------- 12-01 mic fix: fallback panel (sample call + Open in Chrome + copy link + settings line) ----------
+  // best existing recording per trade; Phase 1 adds one per trade (MODES[x].sample)
+  var SAMPLES = {
+    heat: {src: '/audio/sample-heating-uk.mp3', cap: 'A real test call: a heating & plumbing firm (60 s).'},
+    roof: {src: '/audio/sample-roofing-us.mp3', cap: 'A real test call: a roofing company (60 s).'},
+    hvac: {src: '/audio/sample-hvac-us.mp3', cap: 'A real test call: a heating & cooling company (63 s).'}
+  };
+  function sampleFor(mode) {
+    if (MODES[mode] && MODES[mode].sample) return MODES[mode].sample;
+    if (/roof/.test(mode)) return SAMPLES.roof;
+    if (mode === 'hvac' || mode === 'resto' || mode === 'septic') return SAMPLES.hvac;
+    return uk ? SAMPLES.heat : SAMPLES.hvac;
+  }
+  var isSamsung = /SamsungBrowser/i.test(ua);
+  var appName = /FBAN|FBAV|FB_IAB|FBIOS/i.test(ua) ? 'Facebook' : /Instagram/i.test(ua) ? 'Instagram' : /WhatsApp/i.test(ua) ? 'WhatsApp' :
+                /Line\//.test(ua) ? 'LINE' : /Gmail/i.test(ua) ? 'Gmail' : /GSA\/|GoogleApp/i.test(ua) ? 'Google' : isSamsung ? 'Samsung Internet' :
+                /Outlook/i.test(ua) ? 'Outlook' : inApp ? 'this app' : (isIOS ? 'Safari' : 'Chrome');
+  var fbShown = false;
+  function fallback(why, code) {
+    var smp = sampleFor(t);
+    $('fbT').textContent = why === 'inapp' ? 'This browser may block the microphone.' : 'Your browser blocked the microphone.';
+    $('fbCap').textContent = smp.cap;
+    $('fbApp').textContent = appName;
+    var O = $('fbOpen');
+    if (isIOS) { O.textContent = 'Open in Safari'; O.href = 'x-safari-' + location.href; }
+    else if (isAndroid) {
+      O.textContent = 'Open in Chrome';
+      O.href = 'intent://' + location.host + location.pathname + location.search +
+               '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end';
+    } else { O.style.display = 'none'; }
+    if (!isAndroid && !isIOS) $('fbHow').textContent = 'Or allow the mic: click the lock icon next to the address, then Microphone > Allow, and reload.';
+    if (isIOS) $('fbHow').textContent = 'Or allow the mic: Settings > Safari > Microphone > Allow.';
+    $('fbCode').textContent = code || '';
+    $('fb').hidden = false; fbShown = true;
+    show('idle');
+    ev('fallback', {why: why, code: code || ''});
+  }
+  $('fbPlay').addEventListener('click', function () {
+    var a = $('fbAudio'), smp = sampleFor(t);
+    if (!a.getAttribute('src')) a.src = smp.src;
+    a.hidden = false; this.style.display = 'none';
+    var pr = a.play(); if (pr && pr.catch) pr.catch(function () {});
+    ev('sample_play', {});
+  });
+  $('fbCopy').addEventListener('click', function () {
+    var b = this, u = location.href;
+    var ok = function () { b.textContent = 'Link copied'; ev('copy_link', {}); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(ok, function () { prompt('Copy this link:', u); });
+    else { prompt('Copy this link:', u); }
+  });
+  // 12-01: page events (opened / mic error / fallback / call length) -> n8n log (best effort, never blocks the page)
+  var EV_URL = 'https://itay-growbot.app.n8n.cloud/webhook/demo-event-9q4z';
+  var sid = Math.random().toString(36).slice(2, 10);
+  function ev(type, extra) {
+    try {
+      var body = JSON.stringify(Object.assign({type: type, sid: sid, c: name, t: t, a: own || '', ua: ua.slice(0, 180),
+        dev: isAndroid ? 'android' : isIOS ? 'ios' : 'desktop', app: inApp ? appName : '', ts: new Date().toISOString()}, extra || {}));
+      if (navigator.sendBeacon) navigator.sendBeacon(EV_URL, new Blob([body], {type: 'text/plain'}));
+      else fetch(EV_URL, {method: 'POST', body: body, keepalive: true, mode: 'no-cors'});
+    } catch (e) {}
+  }
+  ev('open', {});
+  // in-app browsers (Gmail, Facebook, Instagram, WhatsApp, LINE, Google app, Android WebView) and a denied mic: show it up front
+  var inAppTok = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|WhatsApp|Line\/|GSA\/|Gmail/i.test(ua) || (isAndroid && /; wv\)/.test(ua));
+  if (inAppTok) setTimeout(function () { if (!busy && !convo) fallback('inapp', 'in-app: ' + appName); }, 300);
+  if (navigator.permissions && navigator.permissions.query) {
+    try {
+      navigator.permissions.query({name: 'microphone'}).then(function (p) {
+        if (p && p.state === 'denied') fallback('blocked', 'mic permission denied' + (isSamsung ? ' (Samsung)' : ''));
+      }, function () {});
+    } catch (e) {}
+  }
+
+  // ---------- SDK ----------
+  var sdk = null;
+  function loadSdk() {
+    if (sdk) return sdk;
+    sdk = new Promise(function (res, rej) {
+      if (window.ElevenVoice) return res(window.ElevenVoice);
+      var s = document.createElement('script');
+      s.src = '/js/convai.js?v=1.33.0';
+      s.onload = function () { window.ElevenVoice ? res(window.ElevenVoice) : rej(new Error('sdk')); };
+      s.onerror = function () { sdk = null; rej(new Error('sdk-load')); };
+      document.head.appendChild(s);
+    });
+    return sdk;
+  }
+  setTimeout(function () { loadSdk().catch(function () {}); }, 50);   // download only (no mic, no checks); retried on the tap
+
+  // ---------- call: the ONLY microphone request is inside the button's click handler ----------
+  var convo = null, busy = false, ended = false, held = null;
+  function release() { if (held) { held.getTracks().forEach(function (tr) { tr.stop(); }); held = null; } }
+  function isPerm(e) { return /NotAllowed|Permission|Security/i.test(((e && e.name) || '') + ' ' + ((e && e.message) || '')); }
+
+  function start() {
+    if (busy) return;
+    hideFail();
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return fail('mic', 'no-getUserMedia');
+    busy = true; ended = false;
+    $('go').disabled = true; $('again').disabled = true;
+    var asked = Date.now();
+    var micAsk = navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true, autoGainControl: true}});
+    var micTimeout = new Promise(function (res, rej) { setTimeout(function () { var x = new Error('mic timeout'); x.name = 'TimeoutError'; rej(x); }, 8000); });
+    Promise.race([micAsk, micTimeout]).then(function (stream) {
+      held = stream;                          // kept open until the session is connected (no second prompt)
+      show('live'); setLive('connecting');
+      return loadSdk().then(function (Voice) { return connect(Voice, 'webrtc'); });
+    }, function (e) {
+      e = e || {}; e.mic = true; e.dt = Date.now() - asked; throw e;
+    }).catch(function (e) {
+      busy = false; release();
+      $('go').disabled = false; $('again').disabled = false;
+      var code = ((e && e.name) || (e && e.message) || 'error') + (e && e.dt >= 0 ? ' ' + e.dt + 'ms' : '') +
+                 ' · ' + (isAndroid ? 'android' : isIOS ? 'ios' : 'desktop') + (inApp ? ' · app' : '');
+      ev('mic_error', {err: (e && e.name) || (e && e.message) || 'error', ms: e && e.dt, mic: !!(e && e.mic)});
+      fail(e && (e.mic || isPerm(e) || /NotFound|NotReadable|Overconstrained|Abort/i.test((e && e.name) || '')) ? 'mic' : 'net', code);
+    });
+  }
+
+  function connect(Voice, type) {
+    var cto = new Promise(function (res, rej) { setTimeout(function () { var x = new Error('connect timeout'); x.name = 'TimeoutError'; rej(x); }, 20000); });
+    return Promise.race([cto, Voice.startSession({
+      agentId: m.agent,
+      connectionType: type,
+      dynamicVariables: dyn,
+      onConnect: function () { setLive('listening'); release(); },
+      onModeChange: function (x) { setLive(x && x.mode === 'speaking' ? 'speaking' : 'listening'); },
+      onDisconnect: function () { finish(); },
+      onError: function (msg) { if (window.console) console.warn('convai error', msg); ev('call_error', {err: String(msg).slice(0, 120)}); }
+    })]).then(function (c) {
+      convo = c; busy = false; release(); ev('call_start', {});
+      if (fbShown) $('fb').hidden = true;
+      if (ended) c.endSession();
+      startBars();
+    }, function (e) {
+      if (type === 'webrtc' && !isPerm(e)) return connect(Voice, 'websocket');   // networks that block WebRTC
+      throw e;
+    });
+  }
+
+  var raf = 0, bars = [].slice.call(document.querySelectorAll('#bars span')), shape = [0.55, 0.85, 1, 0.8, 0.6], ph = 0;
+  function startBars() {
+    cancelAnimationFrame(raf);
+    (function tick() {
+      if (!convo) return;
+      var v = 0;
+      try { v = mode === 'speaking' ? convo.getOutputVolume() : convo.getInputVolume(); } catch (e) {}
+      v = Math.min(1, v * 2.2); ph += 0.35;
+      bars.forEach(function (b, i) { b.style.height = (4 + v * 18 * shape[i] * (0.75 + 0.25 * Math.sin(ph + i * 1.3))).toFixed(1) + 'px'; });
+      raf = requestAnimationFrame(tick);
+    })();
+  }
+
+  function finish() {
+    if (!convo && !busy && $('live').className.indexOf('on') < 0) return;
+    cancelAnimationFrame(raf); release();
+    bars.forEach(function (b) { b.style.height = '4px'; });
+    convo = null; busy = false;
+    var secs = stopClock(); ev('call_end', {secs: secs});
+    $('go').disabled = false; $('again').disabled = false;
+    $('doneTitle').textContent = secs ? 'Call ended (' + Math.floor(secs / 60) + ':' + ('0' + (secs % 60)).slice(-2) + ')' : 'Call ended';
+    show('done');
+  }
+
+  // ---------- "Call me now": n8n checks the number (+1 / +44 only, 3 calls per number per day) and starts the
+  // ElevenLabs outbound call from our US Twilio number; the same agent and business_name as the browser call ----------
+  var CALL_ME = 'https://itay-growbot.app.n8n.cloud/webhook/demo-call-me-7k2p';
+  var CALL_ME_ON = false;   // 2026-11-28: OFF until a new demo number exists (the old US line now belongs to a client)
+  if (!CALL_ME_ON) { $('cm').style.display = 'none'; $('golabel').textContent = uk ? 'Ring it now' : 'Call it now'; $('go').className = 'call'; }
+  var cmBusy = false;
+  function cmMsg(kind, text) { var e = $('cmMsg'); e.className = 'cm-msg ' + kind; e.textContent = text; }
+  $('ph').addEventListener('focus', function () { var v = this.value; try { this.setSelectionRange(v.length, v.length); } catch (e) {} });
+  $('cm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (cmBusy) return;
+    var phone = $('ph').value.replace(/[^\d+]/g, '');
+    if (phone.replace(/\D/g, '').length < 10) { cmMsg('err', uk ? 'Please type your mobile number, e.g. +44 7700 900123' : 'Please type your number, e.g. +1 512 555 0199'); $('ph').focus(); return; }
+    cmBusy = true; $('cmGo').disabled = true; cmMsg('ok', uk ? 'Ringing you now…' : 'Calling you now…');
+    var done = function () { cmBusy = false; $('cmGo').disabled = false; };
+    fetch(CALL_ME, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({phone: phone, c: name, t: t})})
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        done();
+        if (j && j.ok) return cmMsg('ok', 'Your phone will ring in a few seconds. Answer it and say hi.');
+        var e = (j && j.error) || '';
+        cmMsg('err', e === 'bad_number' ? (uk ? 'That number doesn’t look right. UK mobiles start with +44 7.' : 'That number doesn’t look right. Use a US or Canada number starting with +1.')
+          : e === 'limit_number' ? 'That number has had 3 demo calls today. Try talking here in your browser instead.'
+          : 'That didn’t go through. Try once more, or talk here in your browser.');
+      })
+      .catch(function () { done(); cmMsg('err', 'That didn’t go through. Try once more, or talk here in your browser.'); });
+  });
+
+  $('go').addEventListener('click', start);
+  $('again').addEventListener('click', start);
+  $('end').addEventListener('click', function () {
+    ended = true;
+    if (convo) { var c = convo; c.endSession().catch(function () {}); }
+    finish();
+  });
+
+  // a REAL recorded test call (below the fold); /audio/samples.json maps a mode or 'us'/'uk' to an mp3. No entry = no player.
+  fetch('/audio/samples.json', {cache: 'no-cache'}).then(function (r) { return r.ok ? r.json() : {}; }, function () { return {}; }).then(function (s) {
+    var e = s[t] || s[uk ? 'uk' : 'us'] || {src: sampleFor(t).src, caption: sampleFor(t).cap};
+    if (!e || !e.src) return;
+    $('sampleAudio').src = e.src;
+    if (e.caption) $('sampleP').textContent = e.caption;
+    $('sample').hidden = false;
+  }).catch(function () {});
+  window.addEventListener('pagehide', function () { if (convo) try { convo.endSession(); } catch (e) {} });
+</script>
+</body>
+</html>

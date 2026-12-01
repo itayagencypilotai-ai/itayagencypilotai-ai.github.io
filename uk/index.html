@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avalon FreeFlow | Answers your calls when you can't</title>
+<meta name="description" content="An AI phone assistant for flood restoration, plumbing and heating businesses across the UK. Picks up the calls you miss, 24/7, takes the details and sends you the job. Free setup, free 14-day trial.">
+<link rel="icon" href="/favicon.png">
+<style>
+  :root{--navy:#0f1f3d;--navy2:#172c55;--orange:#f2762e;--blue:#3a8dde;--ink:#1d2433;--muted:#5b6475;--bg:#f6f8fb;--card:#fff;--line:#e3e8f0}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header{background:var(--navy);color:#fff}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none}
+  .brand img{width:38px;height:38px;border-radius:8px}
+  .nav-cta{background:var(--orange);color:#fff;text-decoration:none;padding:9px 16px;border-radius:8px;font-weight:600;font-size:15px}
+  .hero{padding:56px 0 72px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+  .hero h1{font-size:44px;line-height:1.12;margin:0 0 16px}
+  .hero h1 span{color:var(--orange)}
+  .hero p.lead{font-size:19px;color:#c9d3e6;margin:0 0 26px;max-width:560px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:14px 22px;border-radius:10px;font-weight:700;text-decoration:none;font-size:16px;border:0;cursor:pointer}
+  .btn-primary{background:var(--orange);color:#fff}
+  .btn-ghost{background:transparent;color:#fff;border:2px solid #3b5287}
+  .phone-card{background:var(--navy2);border:1px solid #2c4374;border-radius:16px;padding:24px}
+  .phone-card h3{margin:0 0 6px;font-size:17px}
+  .phone-card p{margin:0 0 14px;color:#b8c4dc;font-size:15px}
+  .phone-num{display:block;font-size:30px;font-weight:800;color:#fff;text-decoration:none;margin-bottom:14px}
+  audio{width:100%}
+  section{padding:64px 0}
+  h2{font-size:32px;margin:0 0 10px;line-height:1.2}
+  .sub{color:var(--muted);font-size:18px;margin:0 0 36px;max-width:680px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .card .n{width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:12px}
+  .card h3{margin:0 0 6px;font-size:19px}
+  .card p{margin:0;color:var(--muted)}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .check{list-style:none;padding:0;margin:0}
+  .check li{padding:8px 0 8px 30px;position:relative}
+  .check li:before{content:"✓";position:absolute;left:0;top:7px;color:#1e9e5a;font-weight:800}
+  .white{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .price{display:flex;align-items:baseline;gap:8px;margin:6px 0 4px}
+  .price b{font-size:40px}
+  .tag{display:inline-block;background:#fff1e8;color:#b8521a;font-weight:700;font-size:13px;padding:4px 10px;border-radius:20px}
+  form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label{font-size:14px;font-weight:600;display:block;margin-bottom:5px}
+  input,select,textarea{width:100%;padding:12px;border:1px solid #cdd5e1;border-radius:9px;font:inherit;background:#fff}
+  .full{grid-column:1/-1}
+  .msg{grid-column:1/-1;font-weight:600;display:none}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px}
+  .faq summary{font-weight:700;cursor:pointer}
+  .faq p{color:var(--muted);margin:10px 0 0}
+  .serving{display:inline-block;background:#1d3566;color:#ffd2b5;font-weight:600;font-size:14px;padding:6px 12px;border-radius:20px;margin:0 0 14px}
+  .demo-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+  .flag{font-size:12px;font-weight:800;background:#fff;color:var(--navy);border-radius:5px;padding:3px 6px;min-width:30px;text-align:center}
+  .demo-btn{background:var(--orange);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 12px;border-radius:8px}
+  .demo-btn:hover{filter:brightness(1.08)}
+  .phone-card p.ph{margin:14px 0 14px;font-size:14px}
+  .phone-card p.ph a{color:#fff;font-weight:700;white-space:nowrap}
+  .offer{font-size:19px;font-weight:600;margin:0 0 10px}
+  footer{background:var(--navy);color:#9fb0cf;padding:28px 0;font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  @media (max-width:820px){
+    .hero{grid-template-columns:1fr;padding:36px 0 48px}
+    .hero h1{font-size:34px}
+    .grid3,.split,form{grid-template-columns:1fr}
+    section{padding:48px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="/uk/"><img src="/logo.png" alt="">Avalon FreeFlow</a>
+      <a class="nav-cta" href="#trial">Try it free</a>
+    </nav>
+    <div class="hero">
+      <div>
+        <h1>Answers your calls when <span>you can't.</span> 24/7.</h1>
+        <p class="serving">Serving flood restoration, plumbing and heating businesses across the UK</p>
+        <p class="lead">An AI phone assistant for the trades. When you're on a job, under a sink, or asleep at 2am, it picks up, takes the caller's details and sends you the job, so they don't ring the next company on Google.</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="#trial">Try it free for 14 days</a>
+          <a class="btn btn-ghost" href="#hear">Try the demo</a>
+        </div>
+      </div>
+      <div class="phone-card" id="hear">
+        <h3>Try it yourself</h3>
+        <p>Talk to it in your browser, like a customer would:</p>
+        <div class="demo-row">
+          <a class="demo-btn" href="/uk/demo.html?t=uk-resto">Flood &amp; water</a>
+          <a class="demo-btn" href="/uk/demo.html?t=uk-plumb">Plumbing &amp; heating</a></div>
+        <p class="ph">It takes about a minute. Allow the microphone, then talk to it like a customer would.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">It doesn't replace you or your office. You decide when it answers: only the calls you miss, out of hours, or every call.</p>
+    <div class="grid3">
+      <div class="card"><div class="n">1</div><h3>You can't pick up</h3><p>Your phone forwards the call when you don't answer, or out of hours. Your number stays the same.</p></div>
+      <div class="card"><div class="n">2</div><h3>It answers like your office</h3><p>It greets callers with your company name, finds out what's wrong, and takes their name, mobile number and postcode.</p></div>
+      <div class="card"><div class="n">3</div><h3>The job lands in your diary</h3><p>It books the visit into your diary, or for emergencies sends you the details straight away so you ring back first.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="white">
+  <div class="wrap split">
+    <div>
+      <h2>Built for the trades</h2>
+      <p class="sub" style="margin-bottom:18px">Not a general answering service. It knows what a flood, boiler or no-heating call sounds like.</p>
+      <ul class="check">
+        <li>Knows a no-heating call with a baby at home is urgent</li>
+        <li>Tells a caller with a burst pipe to turn off the stopcock</li>
+        <li>Asks for the boiler make and fault code, so you know the job before you ring back</li>
+        <li>Sends gas, smoke and fire calls to 999 or the gas emergency line (0800 111 999) first, then still takes the details</li>
+        <li>Never quotes prices or promises a time it can't keep</li>
+        <li>Emails you every call the moment it ends, so it's on your mobile straight away</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">The offer</span>
+      <div class="price"><b>Free setup</b></div>
+      <p class="offer">Try it free for 14 days. You only pay if it catches calls you'd have missed.</p>
+      <p style="color:var(--muted);margin:0 0 16px">Your number stays the same. No contract, cancel any time.</p>
+      <ul class="check">
+        <li>I do the whole setup for you (about 5 minutes of your time)</li>
+        <li>Answers as your company, with your hours and service area</li>
+        <li>In return: honest feedback, and a short review if it earned one</li>
+      </ul>
+      <p style="margin:18px 0 0"><a class="btn btn-primary" href="#trial">Start my free trial</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="trial">
+  <div class="wrap">
+    <h2>Try it free for 14 days</h2>
+    <p class="sub">Free setup. Leave your details and I'll email you within a day to set it up. No card needed.</p>
+    <form id="f" class="card">
+      <input type="hidden" name="market" value="uk">
+      <div><label for="name">Your name</label><input id="name" name="name" required autocomplete="name"></div>
+      <div><label for="company">Company</label><input id="company" name="company" required autocomplete="organization"></div>
+      <div><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+      <div><label for="phone">Mobile</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+      <div class="full"><label for="trade">What do you do?</label>
+        <select id="trade" name="trade"><option>Flood / water damage restoration</option><option>Plumbing &amp; heating</option><option>Gas / heating engineer</option><option>Other</option></select></div>
+      <div class="full"><label for="note">Anything I should know? (optional)</label><textarea id="note" name="note" rows="3" placeholder="e.g. only out-of-hours calls, or emergencies only"></textarea></div>
+      <div class="full"><button class="btn btn-primary" type="submit">Start my free trial</button></div>
+      <p class="msg" id="ok" style="color:#1e9e5a">Got it, thanks! I'll email you within a day to get you set up.</p>
+      <p class="msg" id="err" style="color:#c0392b">Something went wrong. Please email john@avalonfreeflow.com instead.</p>
+    </form>
+  </div>
+</section>
+
+<section class="white faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>Do I need a new phone number?</summary><p>No. You keep your number. Your phone simply forwards calls you don't answer (or out-of-hours calls) to the assistant.</p></details>
+    <details><summary>Will customers know it's an assistant?</summary><p>It answers as your company and sounds natural. If someone asks directly, it tells the truth and says it makes sure your team gets their details straight away.</p></details>
+    <details><summary>What if a caller has an emergency?</summary><p>It flags the call as an emergency and sends you the details the moment the call ends, so you can ring back first. For gas, smoke or fire it tells them to get out and ring 999, or the gas emergency line on 0800 111 999.</p></details>
+    <details><summary>Can it answer every call, not just missed ones?</summary><p>Yes. You choose: only missed calls, only out of hours, or every call.</p></details>
+    <details><summary>Does it sound British?</summary><p>Yes. It has a British voice, asks for the postcode, knows what a stopcock is, and reads back UK mobile numbers.</p></details>
+    <details><summary>What happens after the 14 days?</summary><p>You only pay if it caught calls you'd have missed. If it didn't, you turn it off and owe nothing. Setup is always free.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Avalon FreeFlow</span>
+    <span>john@avalonfreeflow.com</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('f').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  var btn = this.querySelector('button');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var data = Object.fromEntries(new FormData(this).entries());
+  try {
+    var r = await fetch('https://itay-growbot.app.n8n.cloud/webhook/avalon-trial-signup-p8w3', {
+      method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)
+    });
+    if (!r.ok) throw new Error(r.status);
+    this.querySelectorAll('input,select,textarea,button').forEach(function (el) { el.style.display = 'none'; });
+    this.querySelectorAll('label').forEach(function (el) { el.style.display = 'none'; });
+    document.getElementById('ok').style.display = 'block';
+  } catch (err) {
+    document.getElementById('err').style.display = 'block';
+    btn.disabled = false; btn.textContent = 'Start my free trial';
+  }
+});
+</script>
+</body>
+</html>
