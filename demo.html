@@ -309,6 +309,7 @@ h1 .co{color:#fdba74}
     $('idleTop').style.display = which === 'live' ? 'none' : '';
     $('more').style.display = which === 'live' ? 'none' : '';
     if (which === 'live') { try { $('sampleAudio').pause(); } catch (e) {} window.scrollTo(0, 0); }
+    if ($('sample').parentNode !== $('more')) $('sample').style.display = which === 'live' ? 'none' : '';
   }
   var mode = 'connecting';
   function setLive(state) {
@@ -407,18 +408,37 @@ h1 .co{color:#fdba74}
     else { prompt('Copy this link:', u); }
   });
   // 12-01: page events (opened / mic error / fallback / call length) -> n8n log (best effort, never blocks the page)
-  var EV_URL = '';   // 12-01 n8n budget: no n8n call per page event (calls are logged from ElevenLabs instead)
+  // 12-01 V: per-lead tracking. Links carry ?l=<id>; the page sends ONE batched beacon per visit (when it is hidden / closed):
+  // opened, sample played, call started, call seconds, mic error, browser / in-app. No id = nothing is sent (our own tests).
+  var EV_URL = 'https://itay-growbot.app.n8n.cloud/webhook/demo-beacon-q8v3';
+  var lid = (q.get('l') || '').replace(/[^a-z0-9]/gi, '').slice(0, 16);
   var sid = Math.random().toString(36).slice(2, 10);
+  var V = {l: lid, sid: sid, c: name, t: t, opened: new Date().toISOString(), sample: 0, call_start: 0, call_secs: 0, mic_err: '',
+           fallback: '', copy: 0, dev: isAndroid ? 'android' : isIOS ? 'ios' : 'desktop', app: inApp ? appName : '', ua: ua.slice(0, 160)};
+  var sentSig = '';
   function ev(type, extra) {
-    if (!EV_URL) return;
+    extra = extra || {};
+    if (type === 'sample_play') V.sample += 1;
+    if (type === 'call_start') V.call_start += 1;
+    if (type === 'call_end') V.call_secs += +extra.secs || 0;
+    if (type === 'mic_error') V.mic_err = String(extra.err || 'error').slice(0, 40);
+    if (type === 'call_error' && !V.mic_err) V.mic_err = 'call: ' + String(extra.err || '').slice(0, 40);
+    if (type === 'fallback') V.fallback = String(extra.why || '').slice(0, 20);
+    if (type === 'copy_link') V.copy += 1;
+  }
+  function flush() {
+    if (!lid || !EV_URL) return;
+    var sig = JSON.stringify([V.sample, V.call_start, V.call_secs, V.mic_err, V.fallback, V.copy]);
+    if (sig === sentSig) return;                               // one beacon per visit (again only if something new happened)
+    sentSig = sig;
     try {
-      var body = JSON.stringify(Object.assign({type: type, sid: sid, c: name, t: t, a: own || '', ua: ua.slice(0, 180),
-        dev: isAndroid ? 'android' : isIOS ? 'ios' : 'desktop', app: inApp ? appName : '', ts: new Date().toISOString()}, extra || {}));
+      var body = JSON.stringify(V);
       if (navigator.sendBeacon) navigator.sendBeacon(EV_URL, new Blob([body], {type: 'text/plain'}));
       else fetch(EV_URL, {method: 'POST', body: body, keepalive: true, mode: 'no-cors'});
     } catch (e) {}
   }
-  ev('open', {});
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flush(); });
+  window.addEventListener('pagehide', flush);
   // in-app browsers (Gmail, Facebook, Instagram, WhatsApp, LINE, Google app, Android WebView) and a denied mic: show it up front
   var inAppTok = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|WhatsApp|Line\/|GSA\/|Gmail/i.test(ua) || (isAndroid && /; wv\)/.test(ua));
   if (inAppTok) setTimeout(function () { if (!busy && !convo) fallback('inapp', 'in-app: ' + appName); }, 300);
@@ -566,6 +586,18 @@ h1 .co{color:#fdba74}
     $('sample').hidden = false;
   }).catch(function () {});
   window.addEventListener('pagehide', function () { if (convo) try { convo.endSession(); } catch (e) {} });
+  $('sampleAudio').addEventListener('play', function () { ev('sample_play', {}); });
+  // 12-01 V: "hear it first" links (&h=1): the sample call comes first, the live call second
+  if (q.get('h') === '1') {
+    var smpBox = $('sample'), idleBox = $('idle');
+    if (smpBox && idleBox && idleBox.parentNode) {
+      idleBox.parentNode.insertBefore(smpBox, idleBox);
+      $('sampleP').insertAdjacentHTML('afterbegin', '<b>1. Listen first (60 s).</b> ');
+      var tip = document.createElement('p'); tip.className = 'sample-p'; tip.style.margin = '10px 0 0';
+      tip.innerHTML = '<b>2. Then try it live</b> below: talk to it like a customer would.';
+      smpBox.appendChild(tip);
+    }
+  }
 </script>
 </body>
 </html>
