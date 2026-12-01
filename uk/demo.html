@@ -592,7 +592,7 @@ h1 .co{color:#fdba74}
     var smpBox = $('sample'), idleBox = $('idle');
     if (smpBox && idleBox && idleBox.parentNode) {
       idleBox.parentNode.insertBefore(smpBox, idleBox);
-      $('sampleP').insertAdjacentHTML('afterbegin', '<b>1. Listen first (60 s).</b> ');
+      $('sampleP').insertAdjacentHTML('beforebegin', '<p class="sample-p" style="margin:0 0 4px;color:inherit"><b>1. Listen first (60 s)</b></p>');
       var tip = document.createElement('p'); tip.className = 'sample-p'; tip.style.margin = '10px 0 0';
       tip.innerHTML = '<b>2. Then try it live</b> below: talk to it like a customer would.';
       smpBox.appendChild(tip);
