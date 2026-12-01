@@ -221,6 +221,7 @@ h1 .co{color:#fdba74}
     'lock': {agent: 'agent_4101m8rp02vwf88vscm3vf9y6d0v', phone: false, def: 'Smith Locksmith', say: 'I locked my keys in the house', busy: 'on a lockout, on a job, after hours'},
     'trades': {agent: 'agent_8601m8rp05sfe1fajhzd78t159k1', phone: false, def: 'Smith Home Services', say: 'I need someone to come take a look at a job', busy: 'on a job, driving, after hours'}
   };
+  if (location.protocol === 'http:' && location.hostname === 'demo.avalonfreeflow.com') location.replace('https:' + location.href.slice(5));   // the mic needs HTTPS
   var q = new URLSearchParams(location.search);
   // 11-30: embed mode for the landing page (no cold-email brand); ?brand= sets the header name
   if (q.get('embed')) { var tp = document.querySelector('header.top'); if (tp) tp.style.display = 'none'; }
