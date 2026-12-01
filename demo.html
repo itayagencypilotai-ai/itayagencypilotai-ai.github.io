@@ -407,9 +407,10 @@ h1 .co{color:#fdba74}
     else { prompt('Copy this link:', u); }
   });
   // 12-01: page events (opened / mic error / fallback / call length) -> n8n log (best effort, never blocks the page)
-  var EV_URL = 'https://itay-growbot.app.n8n.cloud/webhook/demo-event-9q4z';
+  var EV_URL = '';   // 12-01 n8n budget: no n8n call per page event (calls are logged from ElevenLabs instead)
   var sid = Math.random().toString(36).slice(2, 10);
   function ev(type, extra) {
+    if (!EV_URL) return;
     try {
       var body = JSON.stringify(Object.assign({type: type, sid: sid, c: name, t: t, a: own || '', ua: ua.slice(0, 180),
         dev: isAndroid ? 'android' : isIOS ? 'ios' : 'desktop', app: inApp ? appName : '', ts: new Date().toISOString()}, extra || {}));
