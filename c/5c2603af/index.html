@@ -1,0 +1,16 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=robots content=noindex>
+<meta name=viewport content="width=device-width,initial-scale=1"><title>Code 3 Water Remediation | example call</title>
+<style>body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f6f7f9;color:#1d2330}main{max-width:520px;margin:0 auto;padding:40px 16px}
+h1{font-size:22px;margin:0 0 8px}p{line-height:1.5;color:#4a5263}audio{width:100%;margin:18px 0}a{color:#1a5fd0}</style></head>
+<body><main><h1>Code 3 Water Remediation: example call</h1>
+<p>Our AI receptionist answering a missed call as Code 3 Water Remediation. The caller in this example is played by AI too; the name, address and number are made up.</p>
+<audio id=a controls preload=metadata src="call.mp3"></audio>
+<p><a href="call.mp3" download>Download the mp3</a> &nbsp;|&nbsp; <a href="../../demo.html?c=Code+3+Water+Remediation&amp;l=5c2603af">Try it live yourself</a></p></main>
+<script>
+(function(){var U='https://itay-growbot.app.n8n.cloud/webhook/demo-beacon-q8v3',a=document.getElementById('a'),ua=navigator.userAgent;
+var V={l:'5c2603af',sid:Math.random().toString(36).slice(2,10),c:"Code 3 Water Remediation",t:'recording',opened:new Date().toISOString(),sample:0,call_start:0,call_secs:0,mic_err:'',fallback:'',copy:0,
+dev:/Android/i.test(ua)?'android':/iPhone|iPad/i.test(ua)?'ios':'desktop',app:'',ua:ua.slice(0,160)},sent='';
+a.addEventListener('play',function(){V.sample+=1});a.addEventListener('timeupdate',function(){V.call_secs=Math.max(V.call_secs,Math.round(a.currentTime))});
+function f(){var s=JSON.stringify([V.sample,V.call_secs]);if(s===sent)return;sent=s;try{var b=JSON.stringify(V);navigator.sendBeacon?navigator.sendBeacon(U,new Blob([b],{type:'text/plain'})):fetch(U,{method:'POST',body:b,keepalive:true,mode:'no-cors'})}catch(e){}}
+f();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')f()});addEventListener('pagehide',f);})();
+</script></body></html>
