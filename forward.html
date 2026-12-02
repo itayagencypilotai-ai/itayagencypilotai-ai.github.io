@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Call forwarding steps | Avalon FreeFlow</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f2747">
+<link rel="icon" href="/favicon.png">
+<style>
+@font-face{font-family:'Lexend';font-style:normal;font-weight:500 700;font-display:swap;src:url(/fonts/lexend-latin.woff2) format('woff2')}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/source-sans-3-latin.woff2) format('woff2')}
+:root{--head:'Lexend',system-ui,sans-serif;--body:'Source Sans 3',system-ui,sans-serif;--bg:#eef2f7;--surface:#fff;--ink:#0d1b2e;
+  --muted:#46546a;--line:#d5dce7;--navy:#0f2747;--cta:#c2410c;--code:#f3f5f9;--ok:#16a34a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:680px;margin:0 auto;padding:20px 16px 48px}
+h1{font-family:var(--head);font-size:1.5rem;line-height:1.25;margin:4px 0 8px;color:var(--navy)}
+h2{font-family:var(--head);font-size:1.1rem;margin:22px 0 8px;color:var(--navy)}
+p{margin:8px 0}
+.lead{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 16px 12px;margin:14px 0}
+.num{font-family:var(--head);font-weight:700;font-size:1.15rem;white-space:nowrap}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.pick button{font:600 15px var(--body);padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.seg{display:flex;gap:8px;margin:6px 0 0}
+ol{padding-left:22px;margin:6px 0}
+li{margin:6px 0}
+code{font-family:ui-monospace,Consolas,monospace;font-size:1rem;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:1px 6px;word-break:break-all}
+.off{border-left:4px solid var(--cta);padding-left:12px}
+.note{font-size:.95rem;color:var(--muted)}
+.carrier{display:none}
+.carrier.show{display:block}
+.test{border-left:4px solid var(--ok);padding-left:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Send missed calls to your assistant</h1>
+  <p class="lead">Your phone rings as normal. Only when you don't pick up, or the line is busy, the call goes on to your assistant. You can turn this off any time with one code.</p>
+
+  <div class="card">
+    <p>Your assistant's number: <span class="num" id="num">the number we sent you</span></p>
+    <div class="seg pick" role="group" aria-label="Country">
+      <button data-c="us">USA</button><button data-c="uk">UK / Ireland</button>
+    </div>
+    <p class="note" style="margin-top:12px">Who is your phone company?</p>
+    <div class="pick" id="carriers"></div>
+  </div>
+
+  <!-- USA -->
+  <div class="carrier" data-c="us" data-k="verizon">
+    <h2>Verizon (mobile)</h2>
+    <ol>
+      <li>Open the phone app and dial <code>*71<span class="n10">your assistant number</span></code> (10 digits, no spaces), then press call.</li>
+      <li>Wait for the confirmation tone or message, then hang up.</li>
+    </ol>
+    <p class="off"><b>Turn it off:</b> dial <code>*73</code> and press call.</p>
+    <p class="note">*71 forwards only when you don't answer or you're on another call. Don't use *72: that forwards every call.</p>
+  </div>
+
+  <div class="carrier" data-c="us" data-k="att">
+    <h2>AT&amp;T (mobile)</h2>
+    <ol>
+      <li>Dial <code>**61*1<span class="n10">your assistant number</span>#</code> and press call (when you don't answer).</li>
+      <li>Dial <code>**67*1<span class="n10">your assistant number</span>#</code> and press call (when you're busy).</li>
+      <li>Optional: <code>**62*1<span class="n10">your assistant number</span>#</code> (phone off or no signal).</li>
+    </ol>
+    <p class="off"><b>Turn it off:</b> dial <code>##004#</code> and press call (removes all three).</p>
+  </div>
+
+  <div class="carrier" data-c="us" data-k="tmobile">
+    <h2>T-Mobile (mobile)</h2>
+    <ol>
+      <li>Dial <code>**61*1<span class="n10">your assistant number</span>#</code> and press call (when you don't answer).</li>
+      <li>Dial <code>**67*1<span class="n10">your assistant number</span>#</code> and press call (when you're busy).</li>
+      <li>Optional: <code>**62*1<span class="n10">your assistant number</span>#</code> (phone off or no signal).</li>
+    </ol>
+    <p class="off"><b>Turn it off:</b> dial <code>##004#</code> and press call.</p>
+    <p class="note">To change how long it rings first, add the seconds (5 to 30) before the last #: <code>**61*1<span class="n10">number</span>**25#</code>.</p>
+  </div>
+
+  <div class="carrier" data-c="us" data-k="usother">
+    <h2>Office landline or VoIP (RingCentral, Ooma, Nextiva, Grasshopper, Google Voice, cable phone...)</h2>
+    <ol>
+      <li><b>VoIP:</b> log in to your phone system's web page or app, open <i>Call handling</i> or <i>Forwarding</i>, and set "when not answered" and "when busy" to your assistant number. Leave "always forward" off.</li>
+      <li><b>Landline:</b> codes differ by company. Many use <code>*92</code> + number for no answer and <code>*90</code> + number for busy (off: <code>*93</code> and <code>*91</code>). If that doesn't work, call your phone company and say: "Please set up call forwarding on busy and no answer to this number."</li>
+    </ol>
+    <p class="off"><b>Turn it off:</b> switch the same setting off in the app, or dial the "off" code.</p>
+  </div>
+
+  <!-- UK / IE -->
+  <div class="carrier" data-c="uk" data-k="ee">
+    <h2>EE (mobile)</h2>
+    <ol>
+      <li>Dial <code>**61*<span class="nuk">your assistant number</span>#</code> and press call (when you don't answer).</li>
+      <li>Dial <code>**67*<span class="nuk">your assistant number</span>#</code> and press call (when you're engaged).</li>
+      <li>Optional: <code>**62*<span class="nuk">your assistant number</span>#</code> (phone off or no signal).</li>
+    </ol>
+    <p class="off"><b>Turn it off:</b> dial <code>##002#</code> and press call.</p>
+  </div>
+
+  <div class="carrier" data-c="uk" data-k="o2">
+    <h2>O2 (mobile)</h2>
+    <ol>
+      <li>Dial <code>**61*<span class="nuk">your assistant number</span>#</code> and press call (when you don't answer).</li>
+      <li>Dial <code>**67*<span class="nuk">your assistant number</span>#</code> and press call (when you're engaged).</li>
+      <li>Optional: <code>**62*<span class="nuk">your assistant number</span>#</code> (phone off or no signal).</li>
+    </ol>
+    <p class="off"><b>Turn it off:</b> dial <code>##002#</code> and press call.</p>
+  </div>
+
+  <div class="carrier" data-c="uk" data-k="vodafone">
+    <h2>Vodafone (mobile)</h2>
+    <ol>
+      <li>Dial <code>**61*<span class="nuk">your assistant number</span>#</code> and press call (when you don't answer).</li>
+      <li>Dial <code>**67*<span class="nuk">your assistant number</span>#</code> and press call (when you're engaged).</li>
+      <li>Optional: <code>**62*<span class="nuk">your assistant number</span>#</code> (phone off or no signal).</li>
+    </ol>
+    <p class="off"><b>Turn it off:</b> dial <code>##002#</code> and press call.</p>
+  </div>
+
+  <div class="carrier" data-c="uk" data-k="three">
+    <h2>Three (mobile)</h2>
+    <ol>
+      <li>Dial <code>**61*<span class="nuk">your assistant number</span>#</code> and press call (when you don't answer).</li>
+      <li>Dial <code>**67*<span class="nuk">your assistant number</span>#</code> and press call (when you're engaged).</li>
+      <li>Optional: <code>**62*<span class="nuk">your assistant number</span>#</code> (phone off or no signal).</li>
+    </ol>
+    <p class="off"><b>Turn it off:</b> dial <code>##002#</code> and press call.</p>
+  </div>
+
+  <div class="carrier" data-c="uk" data-k="bt">
+    <h2>BT (landline)</h2>
+    <ol>
+      <li>Lift the handset and dial <code>*61*<span class="nuk">your assistant number</span>#</code> (when you don't answer).</li>
+      <li>Then dial <code>*67*<span class="nuk">your assistant number</span>#</code> (when the line is engaged).</li>
+      <li>Wait for the confirmation message, then hang up.</li>
+    </ol>
+    <p class="off"><b>Turn it off:</b> dial <code>#61#</code> and <code>#67#</code>.</p>
+    <p class="note">BT Call Diversion has to be on your line; if the code is refused, ask BT to add it. Other landlines and VoIP: switch on "divert when busy / no answer" in your phone system, or ask your provider.</p>
+  </div>
+
+  <div class="card test">
+    <h2 style="margin-top:4px">Check it works (1 minute)</h2>
+    <p>Call your business number from another phone and don't answer. After a few rings your assistant picks up as your company.</p>
+  </div>
+  <p class="note">Your phone company may charge for forwarded calls as on your normal plan. Stuck? Just reply to our email with your phone company's name and we'll walk you through it.</p>
+</div>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search), n=(q.get('n')||'').replace(/[^\d+]/g,''), c=(q.get('c')||'').toLowerCase(), k=(q.get('k')||'').toLowerCase();
+  var C={us:[['verizon','Verizon'],['att','AT&T'],['tmobile','T-Mobile'],['usother','Landline / VoIP']],
+         uk:[['ee','EE'],['o2','O2'],['vodafone','Vodafone'],['three','Three'],['bt','BT landline']]};
+  if(!C[c]) c=(k&&C.uk.some(function(x){return x[0]===k}))?'uk':(/^\+?44|^0/.test(n)?'uk':'us');
+  if(n){
+    var d=n.replace(/\D/g,''), us10=d.length===11&&d[0]==='1'?d.slice(1):d;
+    document.getElementById('num').textContent=n;
+    document.querySelectorAll('.n10').forEach(function(e){e.textContent=us10});
+    document.querySelectorAll('.nuk').forEach(function(e){e.textContent=n});
+  }
+  function show(cc,kk){
+    c=cc; var box=document.getElementById('carriers'); box.innerHTML='';
+    document.querySelectorAll('[data-c]').forEach(function(b){if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',b.dataset.c===cc)});
+    if(!C[cc].some(function(x){return x[0]===kk})) kk='';
+    C[cc].forEach(function(x){var b=document.createElement('button');b.textContent=x[1];b.setAttribute('aria-pressed',x[0]===kk);
+      b.onclick=function(){show(cc,x[0])};box.appendChild(b)});
+    document.querySelectorAll('.carrier').forEach(function(s){s.classList.toggle('show',s.dataset.c===cc&&(!kk||s.dataset.k===kk))});
+  }
+  document.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){show(b.dataset.c,'')}});
+  show(c,k);
+})();
+</script>
+</body>
+</html>
