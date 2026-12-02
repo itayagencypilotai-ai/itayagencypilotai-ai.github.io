@@ -14,8 +14,8 @@ display:flex;align-items:center;justify-content:center;margin:0 auto}#p:active{t
 <body><main>
 <p class=k>Example call</p><h1>Our AI receptionist answering for Summit Heating and Air</h1>
 <button id=p aria-label="Play the call"><svg viewBox="0 0 24 24" id=i><path d="M8 5v14l11-7z"/></svg></button>
-<div class=l id=lb>Play the call (81 sec)</div>
-<div class=bar><i id=b></i></div><div class=t id=tm>0:00 / 1:21</div>
+<div class=l id=lb>Play the call (62 sec)</div>
+<div class=bar><i id=b></i></div><div class=t id=tm>0:00 / 1:02</div>
 <audio id=a preload=metadata src="call.mp3"></audio>
 <p>Or call <a href="tel:+17373535823">(737) 353-5823</a> from your business phone and hear it answer as your company.</p>
 <p><a href="../../demo.html?c=Summit+Heating+and+Air&amp;t=hvac&amp;l=3d84cafe">Try it live yourself</a> &nbsp;|&nbsp; <a href="call.mp3" download>Download the mp3</a></p>
@@ -27,8 +27,8 @@ var PLAY='<path d="M8 5v14l11-7z"/>',PAUSE='<path d="M6 5h4v14H6zM14 5h4v14h-4z"
 function mm(s){s=Math.floor(s||0);return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
 p.onclick=function(){if(a.paused)a.play();else a.pause()};
 a.addEventListener('play',function(){ic.innerHTML=PAUSE;document.getElementById('lb').textContent='Playing...'});
-a.addEventListener('pause',function(){ic.innerHTML=PLAY;document.getElementById('lb').textContent='Play the call (81 sec)'});
-a.addEventListener('timeupdate',function(){var d=a.duration||81;document.getElementById('b').style.width=(100*a.currentTime/d)+'%';document.getElementById('tm').textContent=mm(a.currentTime)+' / '+mm(d)});
+a.addEventListener('pause',function(){ic.innerHTML=PLAY;document.getElementById('lb').textContent='Play the call (62 sec)'});
+a.addEventListener('timeupdate',function(){var d=a.duration||62;document.getElementById('b').style.width=(100*a.currentTime/d)+'%';document.getElementById('tm').textContent=mm(a.currentTime)+' / '+mm(d)});
 document.querySelector('.bar').onclick=function(e){var r=this.getBoundingClientRect();if(a.duration)a.currentTime=a.duration*(e.clientX-r.left)/r.width};
 var V={l:'3d84cafe',sid:Math.random().toString(36).slice(2,10),c:"Summit Heating and Air",t:'recording',opened:new Date().toISOString(),sample:0,call_start:0,call_secs:0,mic_err:'',fallback:'',copy:0,
 dev:/Android/i.test(ua)?'android':/iPhone|iPad/i.test(ua)?'ios':'desktop',app:'',ua:ua.slice(0,160)},sent='';
