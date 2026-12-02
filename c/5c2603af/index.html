@@ -1,13 +1,35 @@
 <!doctype html><html lang=en><head><meta charset=utf-8><meta name=robots content=noindex>
 <meta name=viewport content="width=device-width,initial-scale=1"><title>Code 3 Water Remediation | example call</title>
-<style>body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f6f7f9;color:#1d2330}main{max-width:520px;margin:0 auto;padding:40px 16px}
-h1{font-size:22px;margin:0 0 8px}p{line-height:1.5;color:#4a5263}audio{width:100%;margin:18px 0}a{color:#1a5fd0}</style></head>
-<body><main><h1>Code 3 Water Remediation: example call</h1>
-<p>Our AI receptionist answering a missed call as Code 3 Water Remediation. The caller in this example is played by AI too; the name, address and number are made up.</p>
-<audio id=a controls preload=metadata src="call.mp3"></audio>
-<p><a href="call.mp3" download>Download the mp3</a> &nbsp;|&nbsp; <a href="../../demo.html?c=Code+3+Water+Remediation&amp;t=resto&amp;l=5c2603af">Try it live yourself</a></p></main>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f6f7f9;color:#1d2330}
+main{max-width:520px;margin:0 auto;padding:22px 16px 40px;text-align:center}
+.k{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#6a7385;margin:0 0 6px}
+h1{font-size:21px;line-height:1.25;margin:0 0 18px}
+#p{width:132px;height:132px;border-radius:50%;border:0;background:#1a7f37;color:#fff;cursor:pointer;box-shadow:0 6px 18px rgba(26,127,55,.35);
+display:flex;align-items:center;justify-content:center;margin:0 auto}#p:active{transform:scale(.97)}
+#p svg{width:54px;height:54px;fill:#fff}.l{font-size:17px;font-weight:bold;margin:14px 0 4px}
+.bar{height:6px;background:#dde1e7;border-radius:3px;margin:14px 0 4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#1a7f37}
+.t{font-size:13px;color:#6a7385}p{line-height:1.5;color:#4a5263;font-size:15px}a{color:#1a5fd0}.n{font-size:13px;color:#7a8292;margin-top:26px}
+</style></head>
+<body><main>
+<p class=k>Example call</p><h1>Our AI receptionist answering for Code 3 Water Remediation</h1>
+<button id=p aria-label="Play the call"><svg viewBox="0 0 24 24" id=i><path d="M8 5v14l11-7z"/></svg></button>
+<div class=l id=lb>Play the call (64 sec)</div>
+<div class=bar><i id=b></i></div><div class=t id=tm>0:00 / 1:04</div>
+<audio id=a preload=metadata src="call.mp3"></audio>
+<p>Or call <a href="tel:+17373535823">(737) 353-5823</a> from your business phone and hear it answer as your company.</p>
+<p><a href="../../demo.html?c=Code+3+Water+Remediation&amp;t=resto&amp;l=5c2603af">Try it live yourself</a> &nbsp;|&nbsp; <a href="call.mp3" download>Download the mp3</a></p>
+<p class=n>The caller in this example is played by AI; the name, address and number are made up.</p>
+</main>
 <script>
-(function(){var U='https://itay-growbot.app.n8n.cloud/webhook/demo-beacon-q8v3',a=document.getElementById('a'),ua=navigator.userAgent;
+(function(){var U='https://itay-growbot.app.n8n.cloud/webhook/demo-beacon-q8v3',a=document.getElementById('a'),p=document.getElementById('p'),ua=navigator.userAgent;
+var PLAY='<path d="M8 5v14l11-7z"/>',PAUSE='<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>',ic=document.getElementById('i');
+function mm(s){s=Math.floor(s||0);return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+p.onclick=function(){if(a.paused)a.play();else a.pause()};
+a.addEventListener('play',function(){ic.innerHTML=PAUSE;document.getElementById('lb').textContent='Playing...'});
+a.addEventListener('pause',function(){ic.innerHTML=PLAY;document.getElementById('lb').textContent='Play the call (64 sec)'});
+a.addEventListener('timeupdate',function(){var d=a.duration||64;document.getElementById('b').style.width=(100*a.currentTime/d)+'%';document.getElementById('tm').textContent=mm(a.currentTime)+' / '+mm(d)});
+document.querySelector('.bar').onclick=function(e){var r=this.getBoundingClientRect();if(a.duration)a.currentTime=a.duration*(e.clientX-r.left)/r.width};
 var V={l:'5c2603af',sid:Math.random().toString(36).slice(2,10),c:"Code 3 Water Remediation",t:'recording',opened:new Date().toISOString(),sample:0,call_start:0,call_secs:0,mic_err:'',fallback:'',copy:0,
 dev:/Android/i.test(ua)?'android':/iPhone|iPad/i.test(ua)?'ios':'desktop',app:'',ua:ua.slice(0,160)},sent='';
 a.addEventListener('play',function(){V.sample+=1});a.addEventListener('timeupdate',function(){V.call_secs=Math.max(V.call_secs,Math.round(a.currentTime))});
